@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAFID SPECIAL AUTO - Admin</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="brand">✦ WAFID SPECIAL AUTO</div>
+<a class="nav active" onclick="showPage('dashboard',this)">▦ Dashboard</a>
+<a class="nav" onclick="showPage('slips',this)">▤ Slips History</a>
+<a class="nav" onclick="createSlip('Normal')">＋ Create Normal Slip</a>
+<a class="nav" onclick="createSlip('Choice')">＋ Create Choice Slip</a>
+<a class="nav" onclick="createSlip('Night')">☾ Create Night Slip</a>
+<a class="nav" onclick="createSlip('Link Pay')">↗ Create Link Slip</a>
+<a class="nav" onclick="showPage('sets',this)">▣ Working Sets</a>
+<a class="nav" onclick="showPage('users',this)">♙ Users</a>
+<a class="nav" onclick="showPage('medical',this)">✚ Medical Centers</a>
+<a class="nav" onclick="showPage('deposits',this)">৳ Deposits</a>
+<a class="nav" onclick="showPage('transactions',this)">⇄ Transactions</a>
+<a class="nav" onclick="showPage('agents',this)">♧ Agents</a>
+<a class="nav" onclick="showPage('need',this)">⚑ Need Medical</a>
+<a class="nav" onclick="showPage('cards',this)">▣ Cards</a>
+</aside>
+
+<main class="main">
+<div class="top">
+<h2 id="pageTitle">Dashboard</h2>
+<div class="admin">👤 ADMIN</div>
+</div>
+
+<section id="dashboard" class="page">
+<div class="cards">
+<div class="card"><small>Total Slips</small><div class="number" id="total">0</div></div>
+<div class="card"><small>Processing</small><div class="number" id="processing">0</div></div>
+<div class="card"><small>Complete</small><div class="number" id="complete">0</div></div>
+<div class="card"><small>No Balance</small><div class="number" id="nobalance">0</div></div>
+</div>
+<div class="panel">
+<h3>Quick Create Slip</h3>
+<div class="actions">
+<button class="normal" onclick="createSlip('Normal')">Normal Slip</button>
+<button class="choice" onclick="createSlip('Choice')">Choice Slip</button>
+<button class="night" onclick="createSlip('Night')">Night Slip</button>
+<button class="link" onclick="createSlip('Link Pay')">Link Slip</button>
+</div>
+</div>
+<div class="panel">
+<h3>Recent Slips</h3>
+<div id="recent"></div>
+</div>
+</section>
+
+<section id="slips" class="page hidden">
+<div class="panel">
+<h3>Slips History</h3>
+<div class="actions">
+<button class="normal" onclick="createSlip('Normal')">+ Normal</button>
+<button class="choice" onclick="createSlip('Choice')">+ Choice</button>
+<button class="night" onclick="createSlip('Night')">+ Night</button>
+<button class="link" onclick="createSlip('Link Pay')">+ Link</button>
+<button class="gray" onclick="exportCSV()">Export Excel/CSV</button>
+</div>
+<div class="filters">
+<input id="search" placeholder="Search Name / Passport / User..." oninput="render()">
+<input type="date" id="startDate" onchange="render()">
+<input type="date" id="endDate" onchange="render()">
+<select id="cityFilter" onchange="render()">
+<option value="">All Cities</option>
+<option>Dhaka</option><option>Cumilla</option>
+<option>Chandpur</option><option>Sherpur</option>
+</select>
+<select id="countryFilter" onchange="render()">
+<option value="">All Countries</option>
+<option>Saudi Arabia</option><option>Kuwait</option>
+<option>UAE</option><option>Oman</option>
+<option>Qatar</option><option>Malaysia</option>
+</select>
+<select id="statusFilter" onchange="render()">
+<option value="">All Status</option>
+<option>Processing</option><option>Processed Link</option>
+<option>Complete</option><option>No Balance</option>
+</select>
+<select id="typeFilter" onchange="render()">
+<option value="">All Types</option>
+<option>Normal</option><option>Choice</option>
+<option>Night</option><option>Link Pay</option>
+</select>
+<button onclick="clearFilters()" class="gray">Reset</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>#</th><th>User</th><th>Type</th><th>Package</th>
+<th>Date/Time</th><th>City</th><th>T.Country</th>
+<th>First Name</th><th>Last Name</th><th>DOB</th>
+<th>Passport</th><th>Center</th><th>Status</th>
+<th>Allocated</th><th>Remarks</th><th>Link</th><th>Actions</th>
+</tr></thead>
+<tbody id="slipRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="create" class="page hidden">
+<div class="panel">
+<h3 id="formTitle">Create Slip</h3>
+<form id="slipForm">
+<div class="form-grid">
+<div class="field"><label>User / Agent</label><input id="user" required></div>
+<div class="field"><label>Slip Type</label><select id="type"><option>Normal</option><option>Choice</option><option>Night</option><option>Link Pay</option></select></div>
+<div class="field"><label>Package</label><input id="package" placeholder="Package Name"></div>
+<div class="field"><label>City</label><select id="city" required><option value="">Select City</option><option>Dhaka</option><option>Cumilla</option><option>Chandpur</option><option>Sherpur</option></select></div>
+<div class="field"><label>Travel Country</label><select id="country" required><option value="">Select Country</option><option>Saudi Arabia</option><option>Kuwait</option><option>UAE</option><option>Oman</option><option>Qatar</option><option>Malaysia</option></select></div>
+<div class="field"><label>First Name</label><input id="first" required></div>
+<div class="field"><label>Last Name</label><input id="last"></div>
+<div class="field"><label>Date of Birth</label><input id="dob" type="date" required></div>
+<div class="field"><label>Passport Number</label><input id="passport" required></div>
+<div class="field"><label>Medical Center</label><input id="center" placeholder="Center Name"></div>
+<div class="field"><label>Status</label><select id="status"><option>Processing</option><option>Processed Link</option><option>Complete</option><option>No Balance</option></select></div>
+<div class="field"><label>Allocated</label><select id="allocated"><option>Pending</option><option>OK</option></select></div>
+<div class="field"><label>Slip Link</label><input id="sliplink" type="url" placeholder="https://..."></div>
+<div class="field"><label>Remarks</label><input id="remarks"></div>
+</div>
+<div class="actions">
+<button type="submit" id="saveBtn">Save Slip</button>
+<button type="button" class="gray" onclick="showPage('slips')">Cancel</button>
+</div>
+</form>
+</div>
+</section>
+
+<section id="sets" class="page hidden"><div class="panel"><h3>Working Sets</h3><p>Working Sets module is ready for future development.</p></div></section>
+<section id="users" class="page hidden"><div class="panel"><h3>Users Management</h3><p>Users module is ready for future development.</p></div></section>
+<section id="medical" class="page hidden"><div class="panel"><h3>Medical Centers</h3><p>Medical Center module is ready for future development.</p></div></section>
+<section id="deposits" class="page hidden"><div class="panel"><h3>Deposit Requests</h3><p>Deposits module is ready for future development.</p></div></section>
+<section id="transactions" class="page hidden"><div class="panel"><h3>Transactions</h3><p>Transactions module is ready for future development.</p></div></section>
+<section id="agents" class="page hidden"><div class="panel"><h3>Payment Agents</h3><p>Agents module is ready for future development.</p></div></section>
+<section id="need" class="page hidden"><div class="panel"><h3>Need Medical</h3><p>Need Medical module is ready for future development.</p></div></section>
+<section id="cards" class="page hidden"><div class="panel"><h3>Cards</h3><p>Cards module is ready for future development.</p></div></section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
