@@ -136,7 +136,28 @@
 
 <section id="sets" class="page hidden"><div class="panel"><h3>Working Sets</h3><p>Working Sets module is ready for future development.</p></div></section>
 <section id="users" class="page hidden"><div class="panel"><h3>Users Management</h3><p>Users module is ready for future development.</p></div></section>
-<section id="medical" class="page hidden"><div class="panel"><h3>Medical Centers</h3><p>Medical Center module is ready for future development.</p></div></section>
+<section id="medical" class="page hidden">
+<div class="panel">
+<h3>Medical Centers Directory</h3>
+<div class="filters">
+<select id="mcCity" onchange="renderCenters()"></select>
+<select id="mcCountry" onchange="renderCenters()"></select>
+<input id="mcSearch" placeholder="Search center name..." oninput="renderCenters()">
+</div>
+<div class="mc-meta"><span id="mcCount"></span></div>
+<div class="table-wrap">
+<table class="centers-table">
+<thead><tr>
+<th>SN</th><th>City</th><th>Traveling Country</th><th>Center Name</th>
+<th>Stage 1</th><th>Stage 2</th><th>Stage 3</th><th>Stage 4</th><th>Stage 5</th>
+<th>Stage 6</th><th>Stage 7</th><th>Stage 8</th><th>Stage 9</th><th>Stage 10</th>
+<th>Stage 11</th><th>Stage 12</th><th>Stage 13</th><th>Stage 14</th><th>Stage 15</th>
+</tr></thead>
+<tbody id="mcRows"></tbody>
+</table>
+</div>
+</div>
+</section>
 <section id="deposits" class="page hidden"><div class="panel"><h3>Deposit Requests</h3><p>Deposits module is ready for future development.</p></div></section>
 <section id="transactions" class="page hidden"><div class="panel"><h3>Transactions</h3><p>Transactions module is ready for future development.</p></div></section>
 <section id="agents" class="page hidden"><div class="panel"><h3>Payment Agents</h3><p>Agents module is ready for future development.</p></div></section>
@@ -144,6 +165,8 @@
 <section id="cards" class="page hidden"><div class="panel"><h3>Cards</h3><p>Cards module is ready for future development.</p></div></section>
 </main>
 
+<script src="data/centers.js"></script>
+<script src="medical-centers.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
